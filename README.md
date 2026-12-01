@@ -1,7 +1,14 @@
 # local-cdp-injector
 
+[![最新版本](https://img.shields.io/github/v/release/Diong352/local-cdp-injector?label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2ea043)](https://github.com/Diong352/local-cdp-injector/releases/latest)
+[![下载量](https://img.shields.io/github/downloads/Diong352/local-cdp-injector/total?label=%E4%B8%8B%E8%BD%BD&color=0969da)](https://github.com/Diong352/local-cdp-injector/releases)
+[![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-5391FE)](https://learn.microsoft.com/powershell/)
+
 > 用纯 PowerShell 给「已经登录着的浏览器标签页」注入自己的 JavaScript，页面跳转、刷新之后自动补回去。
 > 零依赖：不需要 Node.js、Python、浏览器扩展，也不用改浏览器二进制。
+
+**不想看代码、只想下下来用** → [下载 v1.0.0 打包版](https://github.com/Diong352/local-cdp-injector/releases/latest)（解压即用，6 个文件）
 
 ![注入示例](docs/demo.png)
 
