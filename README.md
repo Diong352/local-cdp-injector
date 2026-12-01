@@ -8,7 +8,7 @@
 > 用纯 PowerShell 给「已经登录着的浏览器标签页」注入自己的 JavaScript，页面跳转、刷新之后自动补回去。
 > 零依赖：不需要 Node.js、Python、浏览器扩展，也不用改浏览器二进制。
 
-**不想看代码、只想下下来用** → [下载最新打包版](https://github.com/Diong352/local-cdp-injector/releases/latest)（解压即用，6 个文件）
+**不想看代码、只想下下来用** → [下载最新打包版](https://github.com/Diong352/local-cdp-injector/releases/latest)（解压即用，含脚本、启动器和这张示意图）
 
 ![注入示例](docs/demo.png)
 
