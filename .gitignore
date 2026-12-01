@@ -1,0 +1,29 @@
+# 运行产物
+run.log
+*.log
+*.pid
+test.log
+
+# 截图 / 录屏（README 用的示例图例外，其余一律不传）
+*.png
+!docs/demo.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+
+# 打包
+*.zip
+*.7z
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 个人信息，永远别提交
+secrets.txt
+*.token
+.env
