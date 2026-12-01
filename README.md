@@ -8,7 +8,7 @@
 > 用纯 PowerShell 给「已经登录着的浏览器标签页」注入自己的 JavaScript，页面跳转、刷新之后自动补回去。
 > 零依赖：不需要 Node.js、Python、浏览器扩展，也不用改浏览器二进制。
 
-**不想看代码、只想下下来用** → [下载 v1.0.0 打包版](https://github.com/Diong352/local-cdp-injector/releases/latest)（解压即用，6 个文件）
+**不想看代码、只想下下来用** → [下载最新打包版](https://github.com/Diong352/local-cdp-injector/releases/latest)（解压即用，6 个文件）
 
 ![注入示例](docs/demo.png)
 
@@ -99,6 +99,13 @@ powershell -ExecutionPolicy Bypass -File .\injector.ps1 -Script .\my-script.js -
 - **单个标签页出错不能拖垮守护进程**：所有 CDP 收发都包了 try/catch，出错只丢掉那一条连接。
 - **探活要容忍拿不到回包**：页面正在跳转时 `Runtime.evaluate` 常常超时，这时候应当"当作它还在"，而不是狂重连。
 
+### 实测过的情况
+
+- `-Once` 扫 9 个标签页，只把脚本注入到命中的那 1 个
+- 同一个页面连续刷新 3 次，面板每次自己回来（日志里是 `已注入(补)`）
+- 某个标签页网络异常、那条 WebSocket 直接报错 → 只丢掉这一条连接，守护进程继续跑（常连接方案最容易在这里翻车）
+- 整包复制到带空格和中文的路径下（`桌面\测试 文件夹\子 目录\`），`-DryRun` 解析出的脚本路径依然正确
+
 ## 常见问题
 
 **Q：为什么不用我平时的浏览器？**
@@ -109,6 +116,15 @@ A：能，它和你手打 F12 粘贴的代码权限完全一样，跑在页面�
 
 **Q：能注入 iframe 里的页面吗？**
 A：`/json/list` 只列顶层页面。同源 iframe 可以直接从顶层 `contentDocument` 摸进去；跨域 iframe 需要单独连它的 target（`Target.attachToTarget`），本工具没做，需要的话自己扩展。
+
+**Q：端口 9222 连不上怎么办？**
+A：先确认浏览器是 `start-edge.ps1` 起的（独立 profile）。如果开的是你平时那个 Edge/Chrome，136+ 会直接忽略 `--remote-debugging-port`，端口永远是闭的；`curl http://127.0.0.1:9222/json/version` 会直接连不上。
+
+**Q：刷新/跳转之后脚本没了？**
+A：注入器的连接断了。预注入钩子挂在 WebSocket 连接上，注入器一退就失效 —— 所以要让 `injector.ps1` 常驻（别用 `-Once`），并确认日志里持续有 `已注入(补)`。
+
+**Q：一次能注入几个标签页？**
+A：命中 `-UrlMatch` 的全部注入，每个标签页一条独立连接、各自探活，互不影响。
 
 **Q：会不会被杀毒软件拦？**
 A：PowerShell 脚本可能被 SmartScreen 拦。从网上下载的 zip 记得右键 → 属性 → 解除锁定。
